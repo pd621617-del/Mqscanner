@@ -1,0 +1,143 @@
+SURF EMA9/21
+==========================================================================================
+50 candidates
+#          Price  Chg%    EMA9   EMA21  ADR%  RVol Score Notes
+----------------------------------------------------------------------
+ 1 AAL[S]     13.57 -2.58   13.95   13.43   3.7  1.05 100 Surf EMA9/21 surf20d MACD+
+ 2 APP[S]    570.83 -5.75  566.81  528.72   6.9  0.63 100 Surf EMA9/21 surf20d MACD+
+ 3 BOX[S]     26.69 -3.51   26.54   25.76   4.1  0.68 100 Surf EMA9/21 surf20d MACD+
+ 4 CGNX[S]    66.06 -0.03   65.51   63.67   4.4  0.83 100 Surf EMA9/21 surf20d
+ 5 COLD[S]    14.61 -2.47   14.98   14.48   3.8  0.93 100 Surf EMA9/21 surf20d SMA50 pullback
+ 6 DBX[S]     27.59 -2.02   27.38   26.73   3.9  0.77 100 Surf EMA9/21 surf20d MACD+
+ 7 DGXX[S]     7.62 -3.05    7.78    7.09  13.8  0.94 100 Surf EMA9/21 surf20d
+ 8 DKNG[S]    25.11 -0.75   25.11   24.80   4.9  0.53 100 Surf EMA9/21 surf20d
+ 9 EXEL[S]    51.60  6.30   50.18   49.21   3.6  1.05 100 Surf EMA9/21 surf20d
+10 F[S]       15.71 -2.72   15.68   14.55   5.1  0.68 100 Surf EMA9/21 surf20d MACD+
+11 FCEL[S]    21.81 -11.49   22.43   19.99  16.1  0.69 100 Surf EMA9/21 surf20d
+12 FIVN[S]    23.95 -4.31   23.76   22.34   7.3  0.90 100 Surf EMA9/21 surf20d MACD+
+13 GEN[S]     26.50 -3.74   25.82   24.18   3.9  0.79 100 Surf EMA9/21 surf20d MACD+
+14 GH[S]     127.03 -2.41  123.93  113.45   5.6  0.84 100 Surf EMA9/21 surf20d MACD+
+15 HLIT[S]    14.66 -5.91   15.13   14.04   7.1  0.88 100 Surf EMA9/21 surf20d MACD+
+16 HPQ[S]     26.04 -4.58   25.72   23.83   5.4  0.85 100 Surf EMA9/21 surf20d MACD+
+17 IRDM[S]    48.97 -1.27   48.69   45.90   6.0  1.15 100 Surf EMA9/21 surf20d MACD+
+18 JOBY[S]    11.43 -3.71   11.48   10.88   7.1  0.99 100 Surf EMA9/21 surf20d MACD+
+19 LION[S]    13.36 -3.26   13.72   13.22   4.4  0.61 100 Surf EMA9/21 surf20d SMA50 pullback
+20 LNTH[S]   100.25  4.10   98.00   95.10   3.9  0.90 100 Surf EMA9/21 surf20d
+21 LUMN[S]     9.98 -5.49   10.26    9.80   8.0  1.10 100 Surf EMA9/21 surf20d SMA50 pullback MACD+
+22 MCHP[S]    96.55 -0.42   95.18   93.55   4.3  0.88 100 Surf EMA9/21 surf20d MACD+
+23 NVAX[S]    10.20 -0.10   10.17    9.71   7.4  0.46 100 Surf EMA9/21 surf20d MACD+
+24 PAYC[S]   137.79 -4.47  139.37  136.44   4.4  0.69 100 Surf EMA9/21 surf20d MACD+
+25 PBI[S]     16.50 -1.32   16.17   15.65   3.8  0.71 100 Surf EMA9/21 surf20d MACD+
+26 PRMB[S]    24.19 -1.91   24.16   23.27   3.9  0.90 100 Surf EMA9/21 surf20d MACD+
+27 PTON[S]     6.00 -5.36    6.01    5.70   5.5  0.54 100 Surf EMA9/21 surf20d MACD+
+28 QRVO[S]   104.73  1.94  102.28   98.15   4.3  0.82 100 Surf EMA9/21 surf20d MACD+
+29 RVMD[S]   155.99  3.09  154.52  149.87   3.9  0.72 100 Surf EMA9/21 surf20d
+30 RVTY[S]   101.07  0.68   99.63   97.27   3.8  0.68 100 Surf EMA9/21 surf20d MACD+
+31 RXT[S]      5.21 -4.40    5.12    4.54  20.8  0.30 100 Surf EMA9/21 surf20d
+32 SLS[S]      8.19 -1.68    8.35    7.49   9.7  0.65 100 Surf EMA9/21 surf20d MACD+
+33 TDC[S]     34.97 -4.22   34.32   32.70   5.0  0.71 100 Surf EMA9/21 surf20d MACD+
+34 VECO[S]    60.46 -0.90   59.22   57.14   6.0  0.56 100 Surf EMA9/21 surf20d MACD+
+35 VRNS[S]    33.51 -6.61   32.97   30.69   4.8  0.87 100 Surf EMA9/21 surf20d MACD+
+36 ZM[S]     106.20 -5.08  105.01  102.08   4.5  0.56 100 Surf EMA9/21 surf20d MACD+
+37 LITE[P]   938.00 -8.86  929.66  921.66   8.9  0.95  80 SMA50 pullback MACD+
+38 RNG[P]     43.97 -5.18   44.18   43.13   6.5  0.71  80 SMA50 pullback MACD+
+39 BE[P]     287.32 -5.13  288.90  279.16   8.2  0.76  75 surf20d SMA50 pullback MACD+
+40 APLD[P]    44.71 -6.58   46.20   43.53   9.1  0.73  70 SMA50 pullback
+41 LQDA[P]    55.69  1.05   58.22   55.09   6.5  0.75  65 surf20d SMA50 pullback
+42 TVTX[P]    45.20  5.21   45.02   43.91   4.7  0.73  65 surf20d SMA50 pullback
+43 AESI[P]    17.91 -0.72   17.97   17.88   5.3  0.85  60 SMA50 pullback MACD+
+44 LASR[P]    76.39  0.04   75.98   75.02   8.5  1.04  60 SMA50 pullback MACD+
+45 PTEN[P]    12.01  2.39   11.74   11.71   4.2  1.14  60 SMA50 pullback MACD+
+46 PWR[P]    715.67  1.36  717.13  715.38   3.6  0.77  60 SMA50 pullback MACD+
+47 DKS[P]    224.17  4.39  221.68  220.95   4.1  0.70  50 SMA50 pullback
+48 IMVT[P]    31.15  0.74   32.00   30.90   5.7  0.72  50 SMA50 pullback
+49 KEYS[P]   350.48  1.13  344.44  344.62   3.6  0.77  35 SMA50 pullback MACD+
+50 PUMP[P]    16.34 -0.24   16.17   16.28   5.2  0.82  35 SMA50 pullback MACD+
+
+SURF PULLBACK / MA CONFLUENCE WATCH
+====================================================================================================================================
+Total: 112  |  Showing top 80
+   # Ticker      Price   Chg% Setup                      D10%   D20%   D21%   D50% MAWidth   R10%   R20%  RVol Score Notes
+------------------------------------------------------------------------------------------------------------------------------------
+   1 EA         202.63   0.31 EMA10+EMA20/21+SMA50+Confluence   0.49   0.58   0.58   0.32    0.25   1.28   1.80  0.80   100 tight range; volume dry-up; MACD hist rising; MACD bullish
+   2 EOG        141.50   2.11 EMA10+EMA20/21+SMA50+Confluence   2.64   2.92   2.95   2.86    0.29   9.58  11.92  0.86   100 tight range; volume dry-up; MACD hist rising; MACD bullish
+   3 WY          24.47   0.33 EMA10+EMA20/21+SMA50+Confluence   1.64   2.17   2.18   1.43    0.72   8.17   9.64  0.75   100 tight range; volume dry-up; MACD hist rising; MACD bullish
+   4 ARR         17.07  -1.10 EMA10+EMA20/21+SMA50+Confluence   0.21   0.34   0.35   0.98    0.77   6.03   8.11  0.78   100 tight range; volume dry-up; MACD bullish
+   5 TJX        157.90   2.74 EMA10+EMA20/21+SMA50+Confluence   1.79   2.02   2.01   1.04    0.94   5.41   9.64  0.87   100 tight range; volume dry-up; MACD hist rising; MACD bullish
+   6 CWAN        24.39   0.04 EMA10+EMA20/21+SMA50+Confluence   0.08   0.25   0.28   1.14    1.05   0.45   0.90  0.89   100 tight range; volume dry-up; MACD hist rising
+   7 ZION        60.76  -2.03 EMA20/21+SMA50+Confluence  -1.34  -1.14  -1.11   0.22    1.58   5.53   8.74  0.86   100 tight range; volume dry-up
+   8 DRI        198.27   0.00 EMA20/21+SMA50+Confluence  -1.02  -0.53  -0.50   0.57    1.60   9.31  10.32  0.94   100 tight range; volume dry-up; MACD bullish
+   9 ENTG       140.33  -1.81 EMA20/21+SMA50+Confluence   1.25   1.17   1.17   2.89    1.66  17.74  24.54  0.77   100 volume dry-up; MACD hist rising; MACD bullish
+  10 ROST       232.62   3.93 EMA10+EMA20/21+SMA50+Confluence   2.57   3.48   3.54   4.59    1.89  10.24  12.56  0.82   100 volume dry-up; MACD hist rising; MACD bullish
+  11 KIM         23.77   0.25 EMA20/21+SMA50+Confluence  -0.40  -0.01   0.03   1.59    1.97   5.51   7.11  0.83   100 tight range; volume dry-up
+  12 XPO        218.69   0.81 EMA10+EMA20/21+SMA50+Confluence   2.37   3.53   3.59   4.66    2.13  10.04  13.11  0.58   100 volume dry-up; MACD hist rising; MACD bullish
+  13 DD          47.97  -1.42 EMA20/21+SMA50+Confluence  -0.39  -0.22  -0.18   1.78    2.14   9.19  11.14  0.56   100 tight range; volume dry-up
+  14 AES         14.71   0.20 EMA10+EMA20/21+SMA50+Confluence   0.36   0.92   0.97   2.65    2.22   1.16   3.40  0.98   100 tight range; volume dry-up; MACD bullish
+  15 HLT        331.37  -0.44 EMA10+EMA20/21+SMA50+Confluence   0.77   1.77   1.84   3.45    2.57   7.21   8.95  0.85   100 tight range; volume dry-up; MACD bullish
+  16 ASH         57.00  -1.01 EMA10+EMA20/21+SMA50+Confluence   0.21   1.38   1.46   3.37    3.05   8.60   9.51  0.80   100 tight range; volume dry-up; MACD bullish
+  17 MDLZ        61.31   0.39 EMA10+EMA20/21+SMA50+Confluence  -0.13   0.32   0.38   3.06    3.11   4.26   4.31  0.93   100 tight range; volume dry-up
+  18 BIIB       195.96   3.78 EMA10+EMA20/21+SMA50+Confluence   1.32   1.84   1.90   4.63    3.12   7.60  10.75  0.77   100 tight range; volume dry-up; MACD hist rising
+  19 LYV        164.25  -2.02 EMA20/21+SMA50+Confluence  -1.45  -0.69  -0.60   2.35    3.77   7.06   8.47  0.83   100 tight range; volume dry-up
+  20 KRG         26.84  -0.56 EMA10+EMA20/21+SMA50+Confluence  -0.53   0.29   0.37   3.57    3.97   5.92   6.45  0.62   100 tight range; volume dry-up
+  21 EQR         66.14  -0.11 EMA10+EMA20/21+SMA50+Confluence   0.27   0.91   0.99   4.56    4.09   5.13   5.52  0.87   100 tight range; volume dry-up; MACD hist rising
+  22 D           65.46  -1.52 EMA10+EMA20/21+SMA50+Confluence  -0.58   0.62   0.74   4.00    4.42   5.59  11.99  0.88   100 tight range; volume dry-up
+  23 MAC         22.30   0.27 EMA10+EMA20/21+SMA50+Confluence  -0.16   0.70   0.80   4.74    4.69   4.39   7.53  0.60   100 tight range; volume dry-up
+  24 HSIC        75.74  -0.39 EMA10+EMA20/21+SMA50+Confluence   0.74   1.62   1.65   1.60    0.89   8.42  12.33  0.66    95 volume dry-up; MACD bullish
+  25 FTV         60.60   0.73 EMA10+EMA20/21+SMA50+Confluence   1.74   1.78   1.79   2.68    0.90   6.37   6.91  1.01    95 tight range; MACD hist rising; MACD bullish
+  26 EMR        140.88  -0.81 EMA10+EMA20/21+SMA50+Confluence   0.58   1.28   1.31   2.31    1.68  11.46  14.72  0.74    95 volume dry-up; MACD bullish
+  27 EMN         74.83  -2.40 EMA10+EMA20/21+SMA50+Confluence  -0.07   0.77   0.83   1.69    1.74  12.43  14.11  0.85    95 volume dry-up; MACD bullish
+  28 IAC         42.24  -1.45 EMA20/21+SMA50+Confluence  -2.03  -1.22  -1.16   0.17    2.24  16.36  16.36  0.99    95 volume dry-up; MACD bullish
+  29 ALM         19.96  -3.34 EMA10+EMA20/21+SMA50+Confluence   1.41   1.78   1.80   3.94    2.40  18.14  30.66  0.50    95 volume dry-up; MACD bullish
+  30 PPG        111.39  -1.98 EMA10+EMA20/21+SMA50+Confluence   0.64   1.94   2.01   3.46    2.71  12.80  13.38  0.82    95 volume dry-up; MACD bullish
+  31 AAP         57.12  -0.92 EMA10+EMA20/21+SMA50+Confluence  -0.04   1.67   1.77   3.42    3.35  24.72  26.59  0.75    95 volume dry-up; MACD bullish
+  32 SWK         78.59  -0.69 EMA10+EMA20/21+SMA50+Confluence   0.42   1.21   1.28   4.84    4.20  11.46  13.00  0.67    95 volume dry-up; MACD bullish
+  33 DECK       107.36  -3.10 EMA10+EMA20/21+SMA50+Confluence  -0.82   1.46   1.59   3.75    4.44  21.91  21.91  0.98    95 volume dry-up; MACD bullish
+  34 LUV         40.87  -3.47 EMA20/21+SMA50+Confluence  -1.97  -0.44  -0.34   2.58    4.52  17.13  17.64  0.91    95 volume dry-up; MACD bullish
+  35 LEVI        22.62  -1.05 EMA10+EMA20/21+SMA50+Confluence  -0.33   1.00   1.11   4.83    4.94  15.94  15.94  0.60    95 volume dry-up; MACD bullish
+  36 MRK        114.70  -0.82 SMA50+Confluence          -1.50  -0.97  -0.94  -1.18    0.57   9.63  10.63  0.93    90 tight range; volume dry-up; MACD bullish
+  37 SLB         56.85   1.04 EMA10+EMA20/21+Confluence   1.74   2.34   2.43   5.58    3.58   8.49  10.66  0.87    90 tight range; volume dry-up; MACD hist rising
+  38 PAA         22.91  -0.22 EMA10+EMA20/21+SMA50+Confluence  -0.21   0.59   0.69   3.81    3.88   8.16  12.13  0.47    90 volume dry-up
+  39 CZR         29.18  -0.14 EMA10+EMA20/21+Confluence   1.58   3.14   3.26   6.23    4.31   7.54  14.08  0.82    90 tight range; volume dry-up; MACD bullish
+  40 CSX         46.44   0.65 EMA10+EMA20/21+Confluence   1.10   2.01   2.12   6.11    4.67   4.84   6.33  0.95    90 tight range; volume dry-up; MACD hist rising
+  41 MAR        376.75   0.80 EMA10+EMA20/21+Confluence   0.84   2.32   2.45   5.95    4.78   8.62  11.36  0.75    90 tight range; volume dry-up; MACD bullish
+  42 GTLS       207.15  -0.54 SMA50+Confluence          -0.28  -0.26  -0.26  -0.22    0.05   0.94   0.94  1.79    85 tight range; volume dry-up
+  43 BURL       328.70   2.38 SMA50+Confluence           3.65   4.57   4.58   2.66    1.79  16.67  16.67  0.96    85 volume dry-up; MACD hist rising; MACD bullish
+  44 SPG        203.55   0.01 EMA10+EMA20/21+SMA50+Confluence  -0.26   0.07   0.12   2.22    2.43   4.33   4.99  1.30    85 tight range
+  45 BYD         86.94   2.33 SMA50+Confluence           3.98   4.66   4.66   3.51    1.06  11.94  11.94  1.22    80 tight range; MACD hist rising; MACD bullish
+  46 UEC         14.09  -8.74 SMA50+Confluence           0.93   0.50   0.43  -0.24    1.16  25.83  35.84  1.17    75 volume dry-up
+  47 BEAM        29.55   2.04 EMA20/21+SMA50            -2.10  -1.34  -1.25   3.28    5.32  25.84  28.78  0.59    70 volume dry-up
+  48 IRM        127.95  -0.40 EMA10+EMA20/21             0.56   1.65   1.80   8.49    7.27   5.09   9.41  0.87    70 tight range; volume dry-up; MACD hist rising
+  49 CVS         91.37   2.09 EMA10+EMA20/21            -0.15   1.04   1.24  10.25    9.44   7.61  14.57  0.86    70 tight range; volume dry-up; MACD hist rising
+  50 ARMK        53.54  -1.14 EMA10                      1.25   4.63   4.96  15.28   12.01   6.93  19.67  0.63    70 tight range; volume dry-up; MACD bullish
+  51 KALV        26.95   0.04 EMA10+EMA20/21             0.51   2.82   3.15  16.57   13.71   0.82   1.19  1.80    70 tight range; volume dry-up; MACD hist rising
+  52 OGN         13.40   0.15 EMA10+EMA20/21             0.29   2.80   3.21  25.28   19.89   1.04   1.64  0.61    70 tight range; volume dry-up; MACD hist rising
+  53 EXPD       158.70   0.53 EMA10+EMA20/21             0.50   1.79   1.91   6.13    5.28   5.00   8.75  0.84    65 tight range; volume dry-up
+  54 GSAT        81.60  -1.26 EMA20/21+SMA50            -1.46  -0.77  -0.65   4.14    5.46   3.92   4.80  1.30    65 tight range
+  55 DOC         19.07  -1.95 EMA10+EMA20/21            -1.33   0.19   0.39   7.92    8.69   7.18  18.50  0.54    65 tight range; volume dry-up
+  56 MNST        89.04   0.91 EMA10+EMA20/21             1.39   3.71   3.94  12.01    9.35   4.93  16.26  0.79    65 tight range; volume dry-up
+  57 UNH        377.00  -0.24 EMA20/21                  -1.02  -0.13   0.05   9.43    9.65   4.95  12.18  1.03    65 tight range; volume dry-up
+  58 CPRX        31.28   0.03 EMA10+EMA20/21             0.21   1.81   2.03  11.07    9.75   0.48   3.80  0.54    65 tight range; volume dry-up
+  59 ELV        391.27   0.58 EMA10+EMA20/21            -0.28   1.38   1.61  11.46   10.56   6.06   9.87  0.86    65 tight range; volume dry-up
+  60 SN         121.26  -0.83 EMA10                      2.84   5.17   5.30   7.89    4.55  19.35  19.35  0.60    60 volume dry-up; MACD bullish
+  61 LITE       938.00  -8.86 EMA10+EMA20/21             0.97   1.65   1.77   6.74    5.35  25.90  29.75  0.95    60 volume dry-up; MACD hist rising
+  62 CENX        67.04  -2.52 EMA10                      2.89   5.49   5.67   9.26    5.66  18.42  24.96  0.93    60 volume dry-up; MACD bullish
+  63 CAKE        64.88   0.60 EMA10+EMA20/21             1.68   3.73   3.87   8.07    5.82  14.38  17.43  0.82    60 volume dry-up; MACD bullish
+  64 ESI         42.41  -0.56 EMA10+EMA20/21             0.76   1.54   1.67   7.44    6.18   9.42  17.32  0.62    60 volume dry-up; MACD hist rising
+  65 KDP         30.55   0.63 EMA10+EMA20/21             2.16   3.84   3.99   9.50    6.55   9.03  10.47  1.17    60 tight range; MACD hist rising; MACD bullish
+  66 RNG         43.97  -5.18 EMA10+EMA20/21            -0.21   1.77   1.95   7.99    7.61  21.23  26.82  0.71    60 volume dry-up; MACD bullish
+  67 ETSY        67.05  -3.84 EMA10                      1.96   4.93   5.15  12.51    9.20  19.66  21.43  0.99    60 volume dry-up; MACD bullish
+  68 DAL         78.78  -1.55 EMA10+EMA20/21             0.15   3.56   3.85  11.21    9.93  19.89  20.40  0.72    60 volume dry-up; MACD bullish
+  69 ZM         106.20  -5.08 EMA10                      1.42   3.80   4.04  13.26   10.31  18.25  18.25  0.56    60 volume dry-up; MACD bullish
+  70 ICHR        72.45  -3.34 EMA10+EMA20/21             1.44   3.25   3.48  13.64   10.58  17.11  21.85  0.62    60 volume dry-up; MACD hist rising
+  71 LNTH       100.25   4.10 EMA10                      2.49   5.14   5.42  15.48   10.97  11.71  18.58  0.90    60 volume dry-up; MACD hist rising
+  72 MCHP        96.55  -0.42 EMA10+EMA20/21             1.51   2.98   3.21  14.69   11.32  11.95  17.26  0.88    60 volume dry-up; MACD hist rising
+  73 YETI        46.92   1.62 EMA10                      2.27   6.01   6.33  15.98   11.56  16.43  23.00  0.67    60 volume dry-up; MACD bullish
+  74 NVAX        10.20  -0.10 EMA10                      0.71   4.72   5.05  14.81   12.20  26.37  31.96  0.46    60 volume dry-up; MACD bullish
+  75 DVA        195.03   3.80 EMA10+EMA20/21             0.90   3.08   3.38  15.24   12.33   8.18  17.13  0.70    60 volume dry-up; MACD hist rising
+  76 PRMB        24.19  -1.91 EMA10+EMA20/21             0.41   3.64   3.95  14.68   12.39  13.31  23.85  0.90    60 volume dry-up; MACD bullish
+  77 QRVO       104.73   1.94 EMA10                      2.73   6.36   6.71  18.12   12.68  14.31  22.07  0.82    60 volume dry-up; MACD bullish
+  78 WSC         25.92   1.77 EMA10                      2.51   5.02   5.31  17.90   12.74  14.04  23.72  0.60    60 volume dry-up; MACD hist rising
+  79 TDC         34.97  -4.22 EMA10                      2.33   6.54   6.93  20.53   14.76  18.59  28.57  0.71    60 volume dry-up; MACD bullish
+  80 AAOI       184.07  -9.04 EMA10                      1.59   4.24   4.60  19.75   14.93  30.81  48.94  0.78    60 volume dry-up; MACD hist rising
+
+This is a watchlist, not a breakout trigger. Confirm price action and risk/reward manually.

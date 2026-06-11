@@ -1,0 +1,8 @@
+# Ignore data, caches and outputs
+cache/
+output/
+data/
+__pycache__/
+*.pyc
+*.db
+.DS_Store

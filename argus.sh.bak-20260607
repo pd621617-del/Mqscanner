@@ -1,0 +1,21 @@
+#!/bin/bash
+# Argus One-Shot Autonomous Pipeline
+set -e
+PROJECT_DIR="/home/hermes/projects/mq-scanner"
+cd "$PROJECT_DIR"
+
+if [ "$1" == "engage" ]; then
+    source .venv/bin/activate
+    echo "STEP 1: Universe Prescreening (TV MCP)... "
+    python prescreen_mcp.py
+
+    echo "STEP 2: Cache refresh..."
+    python refresh.py
+
+    echo "STEP 3: Technical Scans (cache-only, all modes)..."
+    python scan.py all --write-diagnostics
+
+    echo "SUCCESS: Reports delivered to Desktop/Scan outputs."
+else
+    echo "Usage: argus engage"
+fi

@@ -1,0 +1,11 @@
+OVERLAP REPORT - symbols appearing in 3+ scanner families
+========================================================================
+Ticker     Count Sources
+------------------------------------------------------------------------
+ARR            3 Minervini Pullback Surf
+GH             3 Minervini Pullback Surf
+IRM            3 Minervini Pullback Surf
+MNST           3 Minervini Pullback Surf
+VISN           3 Minervini Pullback Surf
+
+Total: 5

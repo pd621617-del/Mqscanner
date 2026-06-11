@@ -1,0 +1,69 @@
+"""Configuration — thresholds, universe, provider limits."""
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+PROJECT = Path(__file__).parent
+DATA_DIR = PROJECT / "data"
+CACHE_DIR = PROJECT / "cache"
+OUTPUT_DIR = PROJECT / "output"
+
+US_UNIVERSE_FILE = DATA_DIR / "us_universe_prescreened.txt"
+US_UNIVERSE_RAW_FILE = DATA_DIR / "us_universe.txt"
+
+# ── Universe hygiene ──
+MIN_PRICE = 5
+MIN_DOLLAR_VOL = 50_000_000
+MIN_HISTORY_DAYS = 252            # need 200d MA + buffer
+EXCLUDE_ETF_DEFAULT = True
+EXCLUDE_WARRANTS_DEFAULT = True
+EXCLUDE_AMEX_DEFAULT = True                    # Qullamaggie: NASDAQ + NYSE only, no AMEX
+
+# ── TV MCP ──
+TV_MCP_RATE_LIMIT = 5            # requests per minute
+TV_MCP_CACHE_TTL = 300           # seconds
+
+# ── yfinance ──
+YF_BATCH_SIZE = 50
+YF_PAUSE_BETWEEN_BATCHES = 0.5   # seconds
+YF_BATCH_TIMEOUT = 90             # seconds per batch download
+YF_DAILY_TTL_HOURS = 16          # cache TTL for daily OHLCV
+YF_FUNDAMENTALS_TTL_DAYS = 5     # cache TTL for fundamentals
+
+# ── Minervini ──
+@dataclass
+class MinerviniConfig:
+    rs_rank_min: int = 70                         # Relaxed for bull market (was 80)
+    rs_rank_strong: int = 85                      # Relaxed (was 90)
+    base_depth_max_pct: float = 20.0              # Tightened from 25.0
+    base_weeks_min: int = 8                       # Tightened from 5.0 (Minervini likes 8-12w bases)
+    base_weeks_max: int = 24
+    contractions_min: int = 2                     # 2 is the standard textbook entry level for VCP
+    contractions_max: int = 6
+    breakout_vol_ratio_min: float = 2.0           # Tightened from 1.5 (Volume surge requirement)
+    stop_distance_max_pct: float = 6.0            # Tightened from 8.0
+    stop_atr_multiplier: float = 1.2
+
+# ── Qullamaggie ──
+@dataclass
+class QullamaggieConfig:
+    # Core Qullamaggie methodology (no over-engineering)
+    breakout_prior_move_min_pct: float = 15.0     # Pole: 15%+ move (relaxed for flag detection)
+    breakout_consolidation_min_days: int = 5      # Flag: 5-20 days (not 10-40)
+    breakout_consolidation_max_days: int = 20     # Qullamaggie likes short tight flags
+    min_adr_pct: float = 4.0                      # ADR for R-multiples
+    ep_gap_min_pct: float = 7.5                   # EP gap threshold
+    ep_consolidation_weeks_min: int = 12
+    ep_consolidation_weeks_max: int = 26
+    parabolic_move_min_pct: int = 50
+    parabolic_accel_days_min: int = 3
+    already_ran_days: int = 2                     # Don't chase extended
+    already_ran_pct: float = 25.0                 # Relaxed for bull markets (was 15.0)
+    min_leader_percentile: float = 0.20           # Relaxed to top 20% for bull market (was 0.10)
+    pct_below_52w_high_max: float = 25.0          # Within 25% of highs
+    adx_max: float = 60.0                         # Coil check relaxed to 60
+    # Volume dry-up: current week vs prior week (Qullamaggie's method)
+    vol_dryup_max_ratio: float = 0.95             # Current week ≤95% of prior (relaxed)
+    # EMA10 proximity (Qullamaggie watches EMA10/EMA20)
+    ema10_proximity_max_pct: float = 7.5          # Within ±7.5% of EMA10 (relaxed)
+    sma_200_min_slope: float = 0.05               # 200MA rising (added back)

@@ -1,0 +1,324 @@
+"""\Minervini SEPA scanner — cache-only, technical-only fallback.
+
+Finds technical trend leaders near proper setup areas.
+Runs technical-only when fundamentals are unavailable.
+"""
+from __future__ import annotations
+import logging
+from dataclasses import dataclass, field
+from models import DailyBars
+from indicators import (
+    sma, ema, macd, adr_pct, avg_volume, dollar_volume,
+    pct_above, pct_below,
+)
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class MinerviniConfig:
+    min_price: float = 10.0
+    min_dollar_vol: float = 50_000_000
+    min_bars: int = 252
+    stop_distance_max_pct: float = 6.0
+    min_adr_pct: float = 2.5
+    pct_above_52w_low_min: float = 30.0
+    pct_below_52w_high_max: float = 25.0
+    # Fundamental gates (Minervini methodology)
+    min_eps_growth_yoy: float = 20.0      # EPS growth >20% YoY
+    min_revenue_growth_yoy: float = 15.0  # Revenue growth >15% YoY
+    use_fundamentals: bool = True          # Apply EPS/revenue filters when metadata available
+    require_fundamentals: bool = False     # If True, reject stocks with missing fundamental data
+    # VCP / Base Structure (Minervini SEPA)
+    base_weeks_min: int = 8               # Min base depth (weeks)
+    base_weeks_max: int = 24              # Max base depth (weeks)
+    contractions_min: int = 2             # Min VCP contractions
+    contractions_max: int = 6             # Max VCP contractions
+    breakout_vol_ratio_min: float = 1.5   # Breakout volume vs recent avg
+    base_depth_max_pct: float = 50.0      # Max price decline from base high
+
+
+@dataclass
+class MinerviniResult:
+    ticker: str
+    price: float
+    sma50: float
+    sma150: float
+    sma200: float
+    sma200_rising: bool
+    trend_pass: bool          # strict: price > SMA50 > SMA150 > SMA200
+    tier: str                 # "Strict SEPA" or "Technical Watch"
+    adr_pct: float
+    rel_vol: float
+    dollar_vol: float
+    pct_above_52w_low: float
+    pct_below_52w_high: float
+    stop_5d: float
+    stop_distance_pct: float
+    entry_price: float
+    score: int
+    macd_hist: float = 0.0
+    macd_bullish: bool = False
+    hist_rising: bool = False
+    has_fundamentals: bool = False
+    eps_growth_yoy: float | None = None
+    revenue_growth_yoy: float | None = None
+    base_weeks: int = 0       # Weeks of base consolidation
+    contractions: int = 0     # VCP contraction count
+    breakout_vol_ratio: float = 0.0  # Volume surge at breakout
+    base_depth_pct: float = 0.0      # Price decline from base high
+    notes: str = ""
+
+
+def scan(
+    universe: dict[str, DailyBars],
+    cfg: MinerviniConfig | None = None,
+    metadata: dict[str, dict] | None = None,
+) -> list[MinerviniResult]:
+    """Run Minervini scanner. Two tiers: Strict SEPA and Technical Watch.
+    
+    When metadata is provided, applies EPS and revenue growth filters.
+    Falls back to technical-only when metadata is unavailable.
+    """
+    if cfg is None:
+        cfg = MinerviniConfig()
+    if metadata is None:
+        metadata = {}
+
+    results: list[MinerviniResult] = []
+
+    for sym, data in universe.items():
+        bars = data.bars
+        n = len(bars)
+        if n < cfg.min_bars:
+            continue
+
+        closes = [b.close for b in bars]
+        highs = [b.high for b in bars]
+        lows = [b.low for b in bars]
+        vols = [b.volume for b in bars]
+
+        price = closes[-1]
+
+        # SMAs
+        sma50_vals = sma(closes, 50)
+        sma150_vals = sma(closes, 150)
+        sma200_vals = sma(closes, 200)
+        sma50 = sma50_vals[-1]
+        sma150 = sma150_vals[-1]
+        sma200 = sma200_vals[-1]
+
+        # SMA200 rising: compare current vs 22 days ago
+        sma200_22ago = sum(closes[-222:-22]) / 200 if n >= 222 else sma200
+        sma200_rising = sma200 > sma200_22ago
+
+        # Trend template (strict)
+        strict_trend = price > sma50 > sma150 > sma200 and sma200_rising
+
+        # 52-week metrics
+        high_52w = max(closes[-252:])
+        low_52w = min(closes[-252:])
+        pct_above_low = (price - low_52w) / low_52w * 100
+        pct_below_high = (high_52w - price) / high_52w * 100
+
+        # Stop: 5-day low
+        stop_5d = min(lows[-5:])
+        stop_dist = (price - stop_5d) / price * 100
+
+        # ADR / volume / dollar vol
+        adr = adr_pct(bars)
+        avg_vol = avg_volume(bars)
+        dv = dollar_volume(bars)
+        rel_vol = vols[-1] / avg_vol if avg_vol > 0 else 0.0
+
+        # ── VCP / Base Structure Analysis (Minervini SEPA) ──
+        base_weeks = 0
+        contractions = 0
+        breakout_vol_ratio = 0.0
+        base_depth_pct = 0.0
+        base_high = price  # default if no base found
+        entry_price = price
+
+        # Find consolidation base: look back 8-24 weeks (40-120 trading days)
+        base_lookback_days = range(40, min(120, n - 5))
+        best_base = None  # (lookback, depth, contractions, vol_surge, base_high)
+
+        for lookback in base_lookback_days:
+            base_period = bars[-lookback-5:-5]
+            if len(base_period) < 20:
+                continue
+            base_high = max(b.high for b in base_period)
+            base_low = min(b.low for b in base_period)
+
+            local_depth = (base_high - base_low) / base_high * 100
+            if local_depth > cfg.base_depth_max_pct:
+                continue
+
+            # Count contractions: lower low + lower volume in weekly chunks
+            contract_count = 0
+            prev_price_low = float('inf')
+            prev_vol_low = float('inf')
+            chunk_size = 5  # 1 week
+            for i in range(0, len(base_period) - chunk_size, chunk_size):
+                chunk = base_period[i:i+chunk_size]
+                if len(chunk) < 3:
+                    continue
+                chunk_low = min(b.low for b in chunk)
+                chunk_vol = sum(b.volume for b in chunk) / len(chunk)
+                if chunk_low < prev_price_low and chunk_vol < prev_vol_low:
+                    contract_count += 1
+                prev_price_low = chunk_low
+                prev_vol_low = chunk_vol
+
+            if contract_count >= cfg.contractions_min and contract_count <= cfg.contractions_max:
+                breakout_period = bars[-5:]
+                breakout_avg_vol = sum(b.volume for b in breakout_period) / len(breakout_period)
+                base_avg_vol = sum(b.volume for b in base_period) / len(base_period)
+                vol_surge = breakout_avg_vol / base_avg_vol if base_avg_vol > 0 else 0.0
+                if vol_surge >= cfg.breakout_vol_ratio_min:
+                    # Enhanced base validation: Check pullback quality
+                    pullback_pct = (base_high - price) / base_high * 100
+                    # Healthy VCP pullback: 10-30% from base high
+                    if pullback_pct < 10.0 or pullback_pct > 30.0:
+                        continue  # reject - pullback outside healthy range
+                    # Check volume: declining volume on pullback = accumulation
+                    pullback_period = bars[-5:]  # last 5 days
+                    base_volume_avg = sum(b.volume for b in base_period) / len(base_period)
+                    pullback_volume_avg = sum(b.volume for b in pullback_period) / len(pullback_period)
+                    if pullback_volume_avg > base_volume_avg * 1.15:  # 15% higher volume = distribution
+                        continue  # reject - suggests selling pressure
+                    # Consider as best base candidate
+                    if best_base is None or local_depth < best_base[1]:
+                        best_base = (lookback, local_depth, contract_count, vol_surge, base_high)
+
+        if best_base:
+            base_weeks = best_base[0] // 5
+            base_depth_pct = best_base[1]
+            contractions = best_base[2]
+            breakout_vol_ratio = best_base[3]
+            base_high = best_base[4]
+            # Entry price: consolidation breakout level
+            entry_price = base_high
+
+        # ── Technical gate (strict SEPA conditions without fundamentals) ──
+        technical_pass = (
+            strict_trend
+            and pct_above_low >= cfg.pct_above_52w_low_min
+            and pct_below_high <= cfg.pct_below_52w_high_max
+            and stop_dist <= cfg.stop_distance_max_pct
+            and base_weeks >= cfg.base_weeks_min
+            and contractions >= cfg.contractions_min
+            and breakout_vol_ratio >= cfg.breakout_vol_ratio_min
+        )
+
+        if not technical_pass:
+            continue
+
+        # ── Fundamental gates (Minervini methodology) ──
+        fund_data = metadata.get(sym, {})
+        has_fundamentals = bool(fund_data)
+        eps_growth: float | None = None
+        rev_growth: float | None = None
+        fundamental_pass = True
+
+        if has_fundamentals and cfg.use_fundamentals:
+            eps_raw = fund_data.get("eps_growth_yoy") or fund_data.get("epsGrowthYoy")
+            rev_raw = fund_data.get("revenue_growth_yoy") or fund_data.get("revenueGrowthYoy")
+            if eps_raw is not None:
+                eps_growth = float(eps_raw) * 100  # Stored as decimal, display as %
+                if eps_growth < cfg.min_eps_growth_yoy:
+                    fundamental_pass = False
+            if rev_raw is not None:
+                rev_growth = float(rev_raw) * 100
+                if rev_growth < cfg.min_revenue_growth_yoy:
+                    fundamental_pass = False
+
+        # Determine tier based on fundamentals
+        tier = "Strict SEPA" if fundamental_pass else "Technical Watch"
+
+        # Score
+        score = 0
+        score += 25 if price > sma50 else 0
+        score += 20 if sma200_rising else 0
+        score += 15 if adr >= cfg.min_adr_pct else 0
+        score += 10 if pct_below_high <= 15 else 5 if pct_below_high <= 25 else 0
+        score += 10 if stop_dist <= 4 else 5 if stop_dist <= 6 else 0
+        score += 10 if rel_vol >= 1.2 else 0
+        score += 10 if dv >= 100_000_000 else 5 if dv >= cfg.min_dollar_vol else 0
+        if tier == "Strict SEPA":
+            score += 15
+        score = min(100, score)
+
+        notes_parts = [f"tier={tier}"]
+        if strict_trend: notes_parts.append("trend+")
+        if sma200_rising: notes_parts.append("200R")
+        if adr >= cfg.min_adr_pct: notes_parts.append(f"adr{adr:.1f}%")
+        if eps_growth is not None: notes_parts.append(f"EPS{eps_growth:.1f}%")
+        if rev_growth is not None: notes_parts.append(f"Rev{rev_growth:.1f}%")
+        if contractions > 0: notes_parts.append(f"VCP{contractions}c w{base_weeks}")
+        notes = " ".join(notes_parts)
+
+        # MACD context (secondary, non-blocking)
+        macd_line, sig_line, hist_vals = macd(closes)
+        mh = hist_vals[-1] if len(hist_vals) >= 1 else 0.0
+        mb = len(macd_line) >= 2 and macd_line[-1] > sig_line[-1] > 0 and mh > 0
+        hr = len(hist_vals) >= 2 and mh > hist_vals[-2]
+
+        results.append(MinerviniResult(
+            ticker=sym, price=price, sma50=sma50, sma150=sma150, sma200=sma200,
+            sma200_rising=sma200_rising, trend_pass=strict_trend, tier=tier,
+            adr_pct=adr, rel_vol=rel_vol, dollar_vol=dv,
+            base_weeks=base_weeks, contractions=contractions,
+            breakout_vol_ratio=breakout_vol_ratio, base_depth_pct=base_depth_pct,
+            entry_price=entry_price,
+            pct_above_52w_low=pct_above_low, pct_below_52w_high=pct_below_52w_high,
+            stop_5d=stop_5d, stop_distance_pct=stop_dist,
+            score=score, has_fundamentals=has_fundamentals, eps_growth_yoy=eps_growth, revenue_growth_yoy=rev_growth,
+            macd_hist=mh, macd_bullish=mb, hist_rising=hr, notes=notes,
+        ))
+
+    results.sort(key=lambda r: (0 if r.tier == "Strict SEPA" else 1, -r.score))
+    return results
+
+
+def format_txt(results: list[MinerviniResult], limit: int = 50) -> str:
+    """Format results as fixed-width text table."""
+    if not results:
+        return "No candidates found.\n"
+    lines = [
+        "MINERVINI SEPA",
+        "====================================================================================================",
+        f"{len(results)} candidates",
+        "#          Price   Entry  ADR% Stop%  52wH Fund    VCP       Score",
+        "--------------------------------------------------------------------------------",
+    ]
+    for i, r in enumerate(results[:limit], 1):
+        # Format fundamentals note: E{eps}% R{rev}% if available
+        fund_note = ""
+        if r.eps_growth_yoy is not None and r.revenue_growth_yoy is not None:
+            fund_note = f"E{r.eps_growth_yoy:.0f}R{r.revenue_growth_yoy:.0f}"
+        elif r.eps_growth_yoy is not None:
+            fund_note = f"E{r.eps_growth_yoy:.0f}"
+        elif r.revenue_growth_yoy is not None:
+            fund_note = f"R{r.revenue_growth_yoy:.0f}"
+        # Format VCP note: E{base_weeks}W{contractions}R{breakout_vol_ratio:.0f}?
+        # But the old format used E{base_weeks}R{contractions}? Actually, from the output we saw E104R47 for DAVE.
+        # Let's assume format: E{base_weeks}R{contractions} if contractions>0, else just E{base_weeks}?
+        # However, the output for DAVE had "E104R47" in the Fund column, not VCP.
+        # Looking at the output again: the columns are Price, Entry, ADR%, Stop%, 52wH, Fund, VCP, Score.
+        # For DAVE: 52wH=11.8, Fund=E104R47, VCP= (blank?), Score=100.
+        # Actually, the output might be misaligned. Let's stick to the old format from the backup.
+        # We'll use the same format as before for compatibility.
+        vcp_note = ""
+        if r.base_weeks > 0:
+            vcp_note = f"E{r.base_weeks}"
+            if r.contractions > 0:
+                vcp_note += f"R{r.contractions}"
+        # Build the row
+        lines.append(
+            f"{i:>2} {r.ticker:<5} {r.price:>8.2f} {r.entry_price:>7.2f} "
+            f"{r.adr_pct:>5.1f} {r.stop_distance_pct:>5.1f} {r.pct_above_52w_low:>6.1f} "
+            f"{fund_note:<6} {vcp_note:<7} {r.score:>3}"
+        )
+    lines.append("")  # empty line at end
+    return "\n".join(lines)

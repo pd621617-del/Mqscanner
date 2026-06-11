@@ -1,0 +1,151 @@
+ticker,source,setup,price,score,pct_change,rel_vol,dollar_vol,adr_pct,stop_distance_pct,risk_flag,notes
+AAL,Surf,EMA9/21_or_SMA50,13.5700,100,-2.5844,1.0485,927447124.9926,3.7107,,,Surf EMA9/21 surf20d MACD+
+AES,Surf,MA_confluence,14.7100,100,0.2044,0.9843,168760622.5376,0.5339,,,tight range; volume dry-up; MACD bullish
+APP,Surf,EMA9/21_or_SMA50,570.8300,100,-5.7461,0.6273,3134090834.1302,6.8710,,,Surf EMA9/21 surf20d MACD+
+ARMK,Pullback,tight_risk,53.5400,100,-1.1448,0.6326,193827652.9144,2.6193,,,4 supports; stop~2.2%; volume dry-up; tight range; controlled selling; reclaim/turn
+ARR,Pullback,tight_risk,17.0700,100,-1.1008,0.7792,51234921.2840,1.5841,,,6 supports; stop~1.3%; volume dry-up; tight range; controlled selling; reclaim/turn
+ARR,Surf,MA_confluence,17.0700,100,-1.1008,0.7792,51234921.2840,1.5841,,,tight range; volume dry-up; MACD bullish
+ASH,Pullback,tight_risk,57.0000,100,-1.0073,0.7993,60842370.0000,3.2934,,,5 supports; stop~1.8%; volume dry-up; tight range; controlled selling; reclaim/turn
+ASH,Surf,MA_confluence,57.0000,100,-1.0073,0.7993,60842370.0000,3.2934,,,tight range; volume dry-up; MACD bullish
+BIIB,Surf,MA_confluence,195.9600,100,3.7759,0.7695,227036324.3786,2.8126,,,tight range; volume dry-up; MACD hist rising
+BOX,Surf,EMA9/21_or_SMA50,26.6900,100,-3.5069,0.6790,74323244.1372,4.0649,,,Surf EMA9/21 surf20d MACD+
+CAKE,Pullback,tight_risk,64.8800,100,0.6047,0.8237,66966537.9651,3.4645,,,4 supports; stop~2.0%; volume dry-up; controlled selling; reclaim/turn
+CGNX,Surf,EMA9/21_or_SMA50,66.0600,100,-0.0303,0.8255,189527123.8956,4.4153,,,Surf EMA9/21 surf20d
+CNC,Pullback,tight_risk,59.5500,100,-0.7335,0.7470,312637198.2446,3.3490,,,4 supports; stop~2.2%; volume dry-up; controlled selling; reclaim/turn
+COLD,Surf,EMA9/21_or_SMA50,14.6100,100,-2.4700,0.9332,75737361.6202,3.8473,,,Surf EMA9/21 surf20d SMA50 pullback
+CROX,Pullback,tight_risk,118.4800,100,1.3863,1.0022,143492909.2656,3.6688,,,3 supports; stop~3.3%; volume dry-up; controlled selling; reclaim/turn
+CWAN,Surf,MA_confluence,24.3900,100,0.0410,0.8940,72785367.8786,0.2310,,,tight range; volume dry-up; MACD hist rising
+D,Surf,MA_confluence,65.4600,100,-1.5195,0.8841,636235188.1016,1.9725,,,tight range; volume dry-up
+DBX,Surf,EMA9/21_or_SMA50,27.5900,100,-2.0241,0.7720,126306882.7485,3.9293,,,Surf EMA9/21 surf20d MACD+
+DD,Surf,MA_confluence,47.9700,100,-1.4180,0.5566,191685966.2279,2.7517,,,tight range; volume dry-up
+DGXX,Surf,EMA9/21_or_SMA50,7.6200,100,-3.0534,0.9428,138257087.4236,13.8239,,,Surf EMA9/21 surf20d
+DKNG,Surf,EMA9/21_or_SMA50,25.1100,100,-0.7510,0.5296,342372723.9721,4.8802,,,Surf EMA9/21 surf20d
+DRI,Surf,MA_confluence,198.2700,100,0.0000,0.9355,201519649.6425,2.4845,,,tight range; volume dry-up; MACD bullish
+EA,Surf,MA_confluence,202.6300,100,0.3069,0.8041,416737986.3922,0.4656,,,tight range; volume dry-up; MACD hist rising; MACD bullish
+EMR,Pullback,tight_risk,140.8800,100,-0.8097,0.7381,427863845.2295,2.8663,,,6 supports; stop~2.1%; volume dry-up; controlled selling; reclaim/turn
+ENTG,Surf,MA_confluence,140.3300,100,-1.8122,0.7702,412636160.4842,4.9778,,,volume dry-up; MACD hist rising; MACD bullish
+EOG,Surf,MA_confluence,141.5000,100,2.1071,0.8558,503598500.0000,2.4266,,,tight range; volume dry-up; MACD hist rising; MACD bullish
+EQR,Surf,MA_confluence,66.1400,100,-0.1057,0.8738,207711345.2832,1.6582,,,tight range; volume dry-up; MACD hist rising
+EXEL,Surf,EMA9/21_or_SMA50,51.6000,100,6.3041,1.0495,146487235.6682,3.6131,,,Surf EMA9/21 surf20d
+F,Pullback,tight_risk,15.7100,100,-2.7245,0.6850,1358900942.8497,5.0965,,,3 supports; stop~0.5%; volume dry-up; controlled selling; reclaim/turn
+F,Surf,EMA9/21_or_SMA50,15.7100,100,-2.7245,0.6850,1358900942.8497,5.0965,,,Surf EMA9/21 surf20d MACD+
+FCEL,Surf,EMA9/21_or_SMA50,21.8100,100,-11.4854,0.6901,260912369.3111,16.0942,,,Surf EMA9/21 surf20d
+FIVN,Surf,EMA9/21_or_SMA50,23.9500,100,-4.3148,0.9010,87368884.2832,7.3085,,,Surf EMA9/21 surf20d MACD+
+FSLY,QullParabolic,parabolic_long,20.8300,100,,1.2642,236114923.0352,8.1833,24.6279,,dd36% bounce24% adr8.2%
+GEN,Surf,EMA9/21_or_SMA50,26.5000,100,-3.7414,0.7885,255872605.0000,3.8525,,,Surf EMA9/21 surf20d MACD+
+GH,Pullback,tight_risk,127.0300,100,-2.4122,0.8438,317894477.3952,5.5768,,,3 supports; stop~1.9%; volume dry-up; controlled selling; reclaim/turn
+GH,Surf,EMA9/21_or_SMA50,127.0300,100,-2.4122,0.8438,317894477.3952,5.5768,,,Surf EMA9/21 surf20d MACD+
+HLIT,Surf,EMA9/21_or_SMA50,14.6600,100,-5.9050,0.8829,75714427.9119,7.0626,,,Surf EMA9/21 surf20d MACD+
+HLT,Pullback,tight_risk,331.3700,100,-0.4446,0.8548,516188296.1938,2.0380,,,5 supports; stop~2.5%; volume dry-up; tight range; controlled selling; reclaim/turn
+HLT,Surf,MA_confluence,331.3700,100,-0.4446,0.8548,516188296.1938,2.0380,,,tight range; volume dry-up; MACD bullish
+HPQ,Surf,EMA9/21_or_SMA50,26.0400,100,-4.5804,0.8534,652001781.7234,5.3763,,,Surf EMA9/21 surf20d MACD+
+HSIC,Pullback,tight_risk,75.7400,100,-0.3945,0.6626,132158722.2725,2.8163,,,6 supports; stop~1.4%; volume dry-up; controlled selling; reclaim/turn
+IRDM,Surf,EMA9/21_or_SMA50,48.9700,100,-1.2702,1.1533,109956261.3409,6.0043,,,Surf EMA9/21 surf20d MACD+
+IRM,Pullback,tight_risk,127.9500,100,-0.3970,0.8735,176537728.7894,2.4987,,,5 supports; stop~2.3%; volume dry-up; tight range; controlled selling; reclaim/turn; MACD hist rising
+JOBY,Surf,EMA9/21_or_SMA50,11.4300,100,-3.7068,0.9852,377020045.9663,7.1394,,,Surf EMA9/21 surf20d MACD+
+KDP,Pullback,tight_risk,30.5500,100,0.6258,1.1721,320083645.5064,2.3585,,,3 supports; stop~2.9%; tight range; controlled selling; reclaim/turn; MACD hist rising
+KIM,Surf,MA_confluence,23.7700,100,0.2531,0.8266,98374880.4445,1.4797,,,tight range; volume dry-up
+KRG,Surf,MA_confluence,26.8400,100,-0.5558,0.6219,53324236.1032,1.5072,,,tight range; volume dry-up
+LION,Surf,EMA9/21_or_SMA50,13.3600,100,-3.2585,0.6087,54700714.9943,4.3728,,,Surf EMA9/21 surf20d SMA50 pullback
+LNTH,Surf,EMA9/21_or_SMA50,100.2500,100,4.1018,0.9024,120225313.7500,3.9231,,,Surf EMA9/21 surf20d
+LUMN,Surf,EMA9/21_or_SMA50,9.9800,100,-5.4924,1.1000,159849802.3680,8.0176,,,Surf EMA9/21 surf20d SMA50 pullback MACD+
+LYV,Surf,MA_confluence,164.2500,100,-2.0222,0.8321,443893016.2500,2.9456,,,tight range; volume dry-up
+MAC,Surf,MA_confluence,22.3000,100,0.2698,0.5977,79397363.2836,2.4790,,,tight range; volume dry-up
+MAR,Pullback,tight_risk,376.7500,100,0.8000,0.7502,529648336.2500,2.1770,,,6 supports; stop~1.6%; volume dry-up; tight range; controlled selling; reclaim/turn
+MCHP,Surf,EMA9/21_or_SMA50,96.5500,100,-0.4229,0.8831,1140007885.2834,4.3118,,,Surf EMA9/21 surf20d MACD+
+MDLZ,Surf,MA_confluence,61.3100,100,0.3930,0.9270,439879027.5529,1.7866,,,tight range; volume dry-up
+MNST,Pullback,tight_risk,89.0400,100,0.9066,0.7927,538283757.1347,2.2049,,,4 supports; stop~2.0%; volume dry-up; tight range; controlled selling; reclaim/turn
+NVAX,Surf,EMA9/21_or_SMA50,10.2000,100,-0.0979,0.4557,69003610.7097,7.4403,,,Surf EMA9/21 surf20d MACD+
+ONDS,Minervini,sepa_or_technical_watch,11.6100,100,,1.0540,1036828639.2896,9.6004,3.3592,,tier=Strict SEPA trend+ 200R adr9.6% Rev1079.9% VCP3c w8
+PAYC,Surf,EMA9/21_or_SMA50,137.7900,100,-4.4651,0.6928,143443516.7107,4.4294,,,Surf EMA9/21 surf20d MACD+
+PBI,Surf,EMA9/21_or_SMA50,16.5000,100,-1.3158,0.7072,54893850.0000,3.7572,,,Surf EMA9/21 surf20d MACD+
+PPG,Pullback,tight_risk,111.3900,100,-1.9799,0.8248,206090435.1707,2.6869,,,5 supports; stop~2.0%; volume dry-up; controlled selling; reclaim/turn
+PRMB,Pullback,tight_risk,24.1900,100,-1.9059,0.8954,106812761.6082,3.9307,,,4 supports; stop~1.4%; volume dry-up; controlled selling; reclaim/turn
+PRMB,Surf,EMA9/21_or_SMA50,24.1900,100,-1.9059,0.8954,106812761.6082,3.9307,,,Surf EMA9/21 surf20d MACD+
+PTON,Surf,EMA9/21_or_SMA50,6.0000,100,-5.3628,0.5427,112288530.0000,5.5054,,,Surf EMA9/21 surf20d MACD+
+QRVO,Surf,EMA9/21_or_SMA50,104.7300,100,1.9369,0.8176,136376792.1213,4.2982,,,Surf EMA9/21 surf20d MACD+
+ROST,Minervini,sepa_or_technical_watch,232.6200,100,,0.8160,853245489.6899,2.8470,4.5654,,tier=Strict SEPA trend+ 200R adr2.8% EPS37.4% Rev20.6% VCP2c w8
+ROST,Surf,MA_confluence,232.6200,100,3.9317,0.8160,853245489.6899,2.8470,,,volume dry-up; MACD hist rising; MACD bullish
+RVMD,Minervini,sepa_or_technical_watch,155.9900,100,,0.7235,432214767.3704,3.9493,4.4169,,tier=Strict SEPA trend+ 200R adr3.9% VCP3c w11
+RVMD,Surf,EMA9/21_or_SMA50,155.9900,100,3.0930,0.7235,432214767.3704,3.9493,,,Surf EMA9/21 surf20d
+RVTY,Surf,EMA9/21_or_SMA50,101.0700,100,0.6774,0.6788,171611805.9818,3.8248,,,Surf EMA9/21 surf20d MACD+
+RXT,Surf,EMA9/21_or_SMA50,5.2100,100,-4.4037,0.2952,224868759.5465,20.7657,,,Surf EMA9/21 surf20d
+SLS,Surf,EMA9/21_or_SMA50,8.1900,100,-1.6807,0.6505,94099082.0788,9.7384,,,Surf EMA9/21 surf20d MACD+
+TDC,Surf,EMA9/21_or_SMA50,34.9700,100,-4.2180,0.7083,92250513.5202,4.9962,,,Surf EMA9/21 surf20d MACD+
+TJX,Surf,MA_confluence,157.9000,100,2.7393,0.8745,1058643667.0789,2.3043,,,tight range; volume dry-up; MACD hist rising; MACD bullish
+VECO,Surf,EMA9/21_or_SMA50,60.4600,100,-0.9015,0.5594,89374086.7466,5.9711,,,Surf EMA9/21 surf20d MACD+
+VISN,Pullback,tight_risk,12.2100,100,-1.8489,0.7991,85780927.9180,3.4339,,,4 supports; stop~2.1%; volume dry-up; controlled selling; reclaim/turn
+VRNS,Surf,EMA9/21_or_SMA50,33.5100,100,-6.6054,0.8658,69589040.6644,4.7678,,,Surf EMA9/21 surf20d MACD+
+WY,Surf,MA_confluence,24.4700,100,0.3280,0.7521,129625172.0626,2.2885,,,tight range; volume dry-up; MACD hist rising; MACD bullish
+XPO,Surf,MA_confluence,218.6900,100,0.8067,0.5759,367540259.1531,3.7681,,,volume dry-up; MACD hist rising; MACD bullish
+ZION,Surf,MA_confluence,60.7600,100,-2.0316,0.8620,84340346.0701,1.9846,,,tight range; volume dry-up
+ZM,Surf,EMA9/21_or_SMA50,106.2000,100,-5.0769,0.5588,586800118.1377,4.5293,,,Surf EMA9/21 surf20d MACD+
+AAP,Surf,MA_confluence,57.1200,95,-0.9193,0.7490,148468871.6237,5.3621,,,volume dry-up; MACD bullish
+ALM,Surf,MA_confluence,19.9600,95,-3.3414,0.5039,86809628.8182,7.5795,,,volume dry-up; MACD bullish
+DECK,Surf,MA_confluence,107.3600,95,-3.0959,0.9782,258703783.0708,3.5367,,,volume dry-up; MACD bullish
+EMN,Surf,MA_confluence,74.8300,95,-2.3999,0.8521,84810079.1753,2.8667,,,volume dry-up; MACD bullish
+EMR,Surf,MA_confluence,140.8800,95,-0.8097,0.7381,427863845.2295,2.8663,,,volume dry-up; MACD bullish
+FTV,Surf,MA_confluence,60.6000,95,0.7314,1.0069,200814759.9436,2.1898,,,tight range; MACD hist rising; MACD bullish
+HSIC,Surf,MA_confluence,75.7400,95,-0.3945,0.6626,132158722.2725,2.8163,,,volume dry-up; MACD bullish
+IAC,Surf,MA_confluence,42.2400,95,-1.4466,0.9861,54656450.1719,3.6028,,,volume dry-up; MACD bullish
+INCY,Minervini,sepa_or_technical_watch,97.9800,95,,1.6178,137475252.8101,2.5963,5.9196,,tier=Technical Watch 200R adr2.6% EPS83.8% Rev20.9% VCP3c w8
+LEVI,Surf,MA_confluence,22.6200,95,-1.0499,0.6008,59940400.9239,2.9334,,,volume dry-up; MACD bullish
+LUV,Surf,MA_confluence,40.8700,95,-3.4719,0.9090,261610702.3129,3.2894,,,volume dry-up; MACD bullish
+PL,Minervini,sepa_or_technical_watch,43.1300,95,,1.3911,486454440.3971,9.7768,1.0781,,tier=Technical Watch trend+ 200R adr9.8% Rev41.1%
+PPG,Surf,MA_confluence,111.3900,95,-1.9799,0.8248,206090435.1707,2.6869,,,volume dry-up; MACD bullish
+RAMP,Pullback,tight_risk,37.4000,95,-0.4790,1.6846,105667346.3111,1.6915,,,4 supports; stop~0.4%; tight range; controlled selling; reclaim/turn
+RPRX,Pullback,tight_risk,54.9700,95,1.7775,1.0159,241843543.7206,2.2721,,,4 supports; stop~2.4%; tight range; controlled selling; reclaim/turn
+SWK,Surf,MA_confluence,78.5900,95,-0.6950,0.6711,121117794.0062,3.0689,,,volume dry-up; MACD bullish
+CZR,Pullback,tight_risk,29.1800,92,-0.1369,0.8239,306479002.2053,2.6468,,,2 supports; stop~0.9%; volume dry-up; tight range; controlled selling; reclaim/turn
+APLD,Minervini,sepa_or_technical_watch,44.7100,90,,0.7281,992863325.0691,9.0910,0.1342,,tier=Technical Watch trend+ 200R adr9.1% Rev139.3%
+CGNX,Minervini,sepa_or_technical_watch,66.0600,90,,0.8255,189527123.8956,4.4153,3.5271,,tier=Technical Watch trend+ 200R adr4.4% EPS122.3% Rev24.3%
+CSX,Surf,MA_confluence,46.4400,90,0.6502,0.9464,613905202.6460,1.9699,,,tight range; volume dry-up; MACD hist rising
+CYTK,Minervini,sepa_or_technical_watch,70.7100,90,,0.5862,192408271.4088,3.9755,0.7637,,tier=Technical Watch trend+ 200R adr4.0% Rev1125.8%
+CZR,Surf,MA_confluence,29.1800,90,-0.1369,0.8239,306479002.2053,2.6468,,,tight range; volume dry-up; MACD bullish
+GH,Minervini,sepa_or_technical_watch,127.0300,90,,0.8438,317894477.3952,5.5768,1.9129,,tier=Technical Watch 200R adr5.6% Rev48.3%
+MAR,Surf,MA_confluence,376.7500,90,0.8000,0.7502,529648336.2500,2.1770,,,tight range; volume dry-up; MACD bullish
+MRK,Surf,MA_confluence,114.7000,90,-0.8214,0.9320,1011959648.5754,2.1886,,,tight range; volume dry-up; MACD bullish
+NBIX,Minervini,sepa_or_technical_watch,165.1100,90,,1.4558,220218765.5141,3.0100,6.6925,,tier=Technical Watch 200R adr3.0% EPS2310.5% Rev42.2%
+PAA,Surf,MA_confluence,22.9100,90,-0.2178,0.4695,63296205.7784,2.4221,,,volume dry-up
+SLB,Surf,MA_confluence,56.8500,90,1.0397,0.8666,747072083.4483,2.5580,,,tight range; volume dry-up; MACD hist rising
+XMTR,Minervini,sepa_or_technical_watch,82.2500,90,,0.9564,101121440.0000,6.0899,1.3982,,tier=Technical Watch trend+ 200R adr6.1% Rev35.9%
+APH,Minervini,sepa_or_technical_watch,147.6200,85,,0.6848,1848003051.8738,4.1488,5.2364,,tier=Technical Watch 200R adr4.1% EPS24.1% Rev58.4%
+BTSG,Minervini,sepa_or_technical_watch,60.8800,85,,0.8060,138028356.0217,3.0872,4.5335,,tier=Technical Watch trend+ 200R adr3.1% EPS359.8% Rev25.6%
+BURL,Surf,MA_confluence,328.7000,85,2.3764,0.9601,363154347.4866,4.1785,,,volume dry-up; MACD hist rising; MACD bullish
+COCO,Minervini,sepa_or_technical_watch,75.1800,85,,0.9554,81779300.7320,3.5506,3.2721,,tier=Technical Watch trend+ 200R adr3.6% EPS61.3% Rev37.3%
+GSAT,Minervini,sepa_or_technical_watch,81.6000,85,,1.3034,102298654.0871,1.1794,0.1225,,tier=Technical Watch trend+ 200R Rev16.7%
+GTLS,Surf,MA_confluence,207.1500,85,-0.5425,1.7909,255675915.7167,0.2423,,,tight range; volume dry-up
+HLIT,Minervini,sepa_or_technical_watch,14.6600,85,,0.8829,75714427.9119,7.0626,0.5457,,tier=Technical Watch trend+ 200R adr7.1% EPS31.9% Rev43.4%
+IMVT,Minervini,sepa_or_technical_watch,31.1500,85,,0.7241,81539640.7514,5.6908,2.6324,,tier=Technical Watch trend+ 200R adr5.7%
+LION,Minervini,sepa_or_technical_watch,13.3600,85,,0.6087,54700714.9943,4.3728,1.1228,,tier=Technical Watch trend+ 200R adr4.4%
+LQDA,Minervini,sepa_or_technical_watch,55.6900,85,,0.7476,103724850.0422,6.5325,4.7226,,tier=Technical Watch trend+ 200R adr6.5% Rev4158.5%
+OSCR,Minervini,sepa_or_technical_watch,20.5000,85,,0.7505,181886455.0000,6.5603,2.0000,,tier=Technical Watch 200R adr6.6% EPS125.6% Rev52.6%
+PWR,Minervini,sepa_or_technical_watch,715.6700,85,,0.7699,871095611.4487,3.6207,4.5286,,tier=Technical Watch trend+ 200R adr3.6% EPS51.0% Rev26.3%
+RKLB,Minervini,sepa_or_technical_watch,114.7000,85,,0.6720,3624658690.5608,8.7634,0.9067,,tier=Technical Watch trend+ 200R adr8.8% Rev63.5%
+RSI,Minervini,sepa_or_technical_watch,25.4200,85,,0.6920,54875552.2647,3.6212,2.9898,,tier=Technical Watch trend+ 200R adr3.6% EPS67.2% Rev41.1%
+SPG,Surf,MA_confluence,203.5500,85,0.0098,1.2963,332417509.9838,1.6326,,,tight range
+TGTX,Minervini,sepa_or_technical_watch,40.1100,85,,1.6780,87546493.9322,4.3836,9.0626,,tier=Technical Watch 200R adr4.4% EPS300.0% Rev69.6%
+VISN,Minervini,sepa_or_technical_watch,12.2100,85,,0.7991,85780927.9180,3.4339,2.1048,,tier=Technical Watch trend+ 200R adr3.4% EPS704.1% Rev21.6%
+DAL,Pullback,tight_risk,78.7800,82,-1.5496,0.7157,579949202.4136,2.9184,,,2 supports; stop~0.2%; volume dry-up; controlled selling; reclaim/turn
+ADI,Minervini,sepa_or_technical_watch,437.6700,80,,1.1529,2159647667.6581,3.3543,8.8771,,tier=Technical Watch trend+ 200R adr3.4% EPS110.5% Rev37.2%
+BE,Minervini,sepa_or_technical_watch,287.3200,80,,0.7638,2939171620.1239,8.1853,6.6790,,tier=Technical Watch trend+ 200R adr8.2% Rev130.4%
+BYD,Surf,MA_confluence,86.9400,80,2.3305,1.2161,88258012.8784,2.5289,,,tight range; MACD hist rising; MACD bullish
+CAT,Minervini,sepa_or_technical_watch,926.1800,80,,0.9466,2455094770.0851,2.9537,7.8613,,tier=Technical Watch trend+ 200R adr3.0% EPS30.2% Rev22.2%
+CORZ,Minervini,sepa_or_technical_watch,28.9300,80,,0.7201,478815806.2509,5.8767,8.7452,,tier=Technical Watch trend+ 200R adr5.9% Rev44.9%
+JBL,Minervini,sepa_or_technical_watch,379.0400,80,,0.9970,491597834.2824,3.6284,6.6721,,tier=Technical Watch trend+ 200R adr3.6% EPS96.2% Rev23.1%
+KALV,Minervini,sepa_or_technical_watch,26.9500,80,,1.8032,96122298.2212,0.2324,0.6679,,tier=Technical Watch trend+ 200R
+KEYS,Minervini,sepa_or_technical_watch,350.4800,80,,0.7685,670639996.2222,3.6182,6.9533,,tier=Technical Watch trend+ 200R adr3.6% EPS35.6% Rev31.5% VCP2c w9
+LASR,Minervini,sepa_or_technical_watch,76.3900,80,,1.0413,110275839.2189,8.4766,9.1766,,tier=Technical Watch trend+ 200R adr8.5% Rev55.2%
+LITE,Surf,EMA9/21_or_SMA50,938.0000,80,-8.8568,0.9471,6075843410.0000,8.9178,,,SMA50 pullback MACD+
+LSCC,Minervini,sepa_or_technical_watch,154.6000,80,,0.5717,372829509.7191,4.7813,9.3079,,tier=Technical Watch trend+ 200R adr4.8% EPS337.2% Rev42.2%
+LUNR,Minervini,sepa_or_technical_watch,33.8300,80,,0.9401,591032628.9397,13.7631,1.7440,,tier=Technical Watch trend+ 200R adr13.8% Rev198.7%
+MCHP,Minervini,sepa_or_technical_watch,96.5500,80,,0.8831,1140007885.2834,4.3118,6.5458,,tier=Technical Watch trend+ 200R adr4.3% Rev35.1%
+MKSI,Minervini,sepa_or_technical_watch,335.1500,80,,0.5628,426774974.9779,4.3583,7.7349,,tier=Technical Watch trend+ 200R adr4.4% EPS53.2% Rev15.2%
+MXL,Minervini,sepa_or_technical_watch,91.3900,80,,1.0171,493931417.1513,12.1698,7.9111,,tier=Technical Watch trend+ 200R adr12.2% Rev43.0%
+OUST,Minervini,sepa_or_technical_watch,43.9600,80,,0.5236,263321273.7160,12.0170,7.6433,,tier=Technical Watch 200R adr12.0% Rev48.9%
+RNG,Surf,EMA9/21_or_SMA50,43.9700,80,-5.1758,0.7086,91911812.6517,6.4985,,,SMA50 pullback MACD+
+SCCO,Minervini,sepa_or_technical_watch,196.5900,80,,0.7639,260500843.8658,3.9411,6.6280,,tier=Technical Watch trend+ 200R adr3.9% EPS66.7% Rev36.2%
+SHLS,Minervini,sepa_or_technical_watch,12.3900,80,,0.6020,72712017.9648,8.2490,4.6005,,tier=Technical Watch 200R adr8.2% Rev74.9%
+STLD,Minervini,sepa_or_technical_watch,275.1300,80,,0.9758,296704324.2157,2.9898,8.9485,,tier=Technical Watch trend+ 200R adr3.0% EPS93.1% Rev19.1%
+TVTX,Minervini,sepa_or_technical_watch,45.2000,80,,0.7317,109327727.8454,4.6945,6.2611,,tier=Technical Watch trend+ 200R adr4.7% Rev55.6%
+TXN,Minervini,sepa_or_technical_watch,308.5900,80,,0.8309,2491220810.2861,3.4335,6.0469,,tier=Technical Watch trend+ 200R adr3.4% EPS31.3% Rev18.6%

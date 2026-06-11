@@ -1,0 +1,192 @@
+"""Orchestrator — runs all scanners with comprehensive universe filter.
+
+This is the main entry point for the combined scan pipeline.
+
+Usage:
+    python3 orchestrator.py
+"""
+import json
+import subprocess
+from pathlib import Path
+from datetime import date
+from collections import Counter
+
+from models import DailyBars, Fundamentals
+from scanners.minervini import run_minervini
+from scanners.qullamaggie import run_qullamaggie
+from scanners.surf import _scan_surf, _scan_sma50
+from providers import fetch_daily_batch, load_universe, fetch_fundamentals
+from config import MinerviniConfig, QullamaggieConfig, OUTPUT_DIR as PROJ_OUTPUT
+
+from universe_filter import (
+    UniverseFilter, FilterConfig, RejectionRecord,
+    build_universe_filter,
+)
+
+# Configuration
+CONFIG = {
+    "UNIVERSE": "/home/hermes/projects/mq-scanner/data/us_universe_prescreened.txt",
+    "OUTPUT": "/mnt/c/Users/therock/Desktop/Scan outputs"
+}
+
+
+def apply_structural_filter(
+    symbols: list[str],
+    bars_data: dict[str, DailyBars],
+) -> tuple[dict[str, DailyBars], list]:
+    """Apply comprehensive structural filter to all loaded data.
+
+    Filters: exchange, instrument type, ticker suffix, finance sector,
+    mega-cap ($500B ceiling), universal price floor ($3), universal
+    dollar vol floor ($5M).
+
+    Returns (passed_data, rejection_records).
+    """
+    out_dir = Path(CONFIG["OUTPUT"])
+
+    config = FilterConfig(
+        min_price_universal=3.0,
+        min_dollar_vol_universal=5_000_000,
+        min_bars=200,
+        max_stale_days=3,
+        exclude_finance=True,
+        max_market_cap=500_000_000_000,
+        rejection_dir=str(out_dir),
+    )
+    uf = UniverseFilter(config)
+
+    # Best-effort fundamentals load
+    fundamentals = {}
+    print("  Loading fundamentals for metadata-aware filtering...")
+    for sym in list(bars_data.keys())[:500]:
+        try:
+            fund = fetch_fundamentals(sym)
+            if fund:
+                fundamentals[sym] = fund
+        except Exception:
+            continue
+    print(f"  Loaded {len(fundamentals)} fundamentals records")
+
+    passed, rejections = uf.filter(bars_data, fundamentals)
+
+    reason_counts = Counter(r.reason for r in rejections)
+    print(f"\n── Universe structural filter: {len(bars_data)} → {len(passed)} passed, {len(rejections)} rejected")
+    for reason, count in reason_counts.most_common(10):
+        print(f"    {reason}: {count}")
+
+    # Write rejection CSV
+    uf.generate_rejection_report(rejections, output_dir=str(out_dir), scan_date=date.today())
+
+    return passed, rejections
+
+
+def get_bars_list(passed_data: dict[str, DailyBars]) -> list:
+    """Convert DailyBars dict to list format expected by scanners."""
+    result = []
+    for sym, data in passed_data.items():
+        result.append(DailyBars(symbol=sym, bars=data.bars))
+    return result
+
+
+def run():
+    out_dir = Path(CONFIG["OUTPUT"])
+    symbols = load_universe(CONFIG["UNIVERSE"])
+    symbols_with_spy = list(dict.fromkeys(symbols + ["SPY"]))
+    print(f"Orchestrating scan on {len(symbols)} symbols with SPY...")
+    bars_data = fetch_daily_batch(symbols_with_spy, period="1y")
+    spy_bars = bars_data.get("SPY")
+
+    if not bars_data:
+        print("  ERROR: no data loaded. Cannot continue.")
+        return
+
+    # Remove SPY from filter
+    if "SPY" in bars_data:
+        del bars_data["SPY"]
+
+    # Apply structural filter once
+    passed_structural, _ = apply_structural_filter(symbols, bars_data)
+
+    # Pre-load fundamentals for per-scanner metadata
+    print("  Loading fundamentals for per-scanner use...")
+    fundamentals = {}
+    for sym in list(passed_structural.keys())[:500]:
+        try:
+            fund = fetch_fundamentals(sym)
+            if fund:
+                fundamentals[sym] = fund
+        except Exception:
+            continue
+    print(f"  Loaded {len(fundamentals)} fundamentals records")
+
+    results = {"sepa": [], "qull": [], "surf": [], "sma50": []}
+
+    for sym, data in passed_structural.items():
+        fund = fundamentals.get(sym) if 'fundamentals' in dir() else None
+
+        container = DailyBars(symbol=sym, bars=data.bars)
+
+        # Minervini (Breakout) — $10 price floor
+        if data.bars[-1].close >= 10.0:
+            try:
+                res = run_minervini(sym, data.bars, spy_bars, fund, MinerviniConfig())
+                if res: results["sepa"].append(res)
+            except Exception:
+                pass
+
+        # Qullamaggie — $5 price floor
+        if data.bars[-1].close >= 5.0:
+            try:
+                qulls = run_qullamaggie(sym, data.bars, QullamaggieConfig(), None, None)
+                results["qull"].extend(qulls)
+            except Exception:
+                pass
+
+        # Surf / SMA50 — $5 price floor
+        if data.bars[-1].close >= 5.0:
+            try:
+                surf = _scan_surf(container, None)
+                if surf: results["surf"].append(surf)
+                sma = _scan_sma50(container, None)
+                if sma: results["sma50"].append(sma)
+            except Exception:
+                pass
+
+    # Clean Output
+    with open(out_dir / "sepa.txt", "w") as f:
+        f.write(f"{'SYM':<8} | {'ENTRY':<8} | {'STOP':<8} | {'NOTES'}\n")
+        f.write("-" * 80 + "\n")
+        for r in results["sepa"]:
+            f.write(f"{r.symbol:<8} | {r.entry_price or 0:>8.2f} | {r.suggested_stop or 0:>8.2f} | {r.notes}\n")
+
+    with open(out_dir / "qull.txt", "w") as f:
+        f.write(f"{'SYM':<8} | {'SETUP':<15} | {'ENTRY':<8} | {'STOP':<8} | {'NOTES'}\n")
+        f.write("-" * 90 + "\n")
+        for r in results["qull"]:
+            f.write(f"{r.symbol:<8} | {r.setup_type:<15} | {r.entry_price or 0:>8.2f} | {r.suggested_stop or 0:>8.2f} | {r.notes}\n")
+
+    with open(out_dir / "surf_ema9.txt", "w") as f:
+        f.write(f"{'SYM':<8} | {'ENTRY':<8} | {'NOTES'}\n")
+        f.write("-" * 60 + "\n")
+        for r in results["surf"]:
+            if "EMA9" in r.notes:
+                f.write(f"{r.symbol:<8} | {r.price:>8.2f} | {r.notes}\n")
+
+    with open(out_dir / "surf_ema21.txt", "w") as f:
+        f.write(f"{'SYM':<8} | {'ENTRY':<8} | {'NOTES'}\n")
+        f.write("-" * 60 + "\n")
+        for r in results["surf"]:
+            if "EMA21" in r.notes:
+                f.write(f"{r.symbol:<8} | {r.price:>8.2f} | {r.notes}\n")
+
+    with open(out_dir / "sma50.txt", "w") as f:
+        f.write(f"{'SYM':<8} | {'ENTRY':<8} | {'NOTES'}\n")
+        f.write("-" * 60 + "\n")
+        for r in results["sma50"]:
+            f.write(f"{r.symbol:<8} | {r.price:>8.2f} | {r.notes}\n")
+
+    print("Orchestration complete. All reports on Desktop.")
+
+
+if __name__ == "__main__":
+    run()

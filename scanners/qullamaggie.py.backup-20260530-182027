@@ -1,0 +1,358 @@
+"""Qullamaggie scanner — Breakout, Episodic Pivot, and Parabolic Long setups."""
+
+from datetime import date
+from typing import Optional
+
+from config import QullamaggieConfig
+from models import DailyBar, DailyBars, QullamaggieResult
+
+
+def compute_performance(bars: list[DailyBar], periods_days: list[int]) -> dict[int, float]:
+    """Compute percentage returns over given periods."""
+    results = {}
+    close = bars[-1].close
+    for p in periods_days:
+        if len(bars) > p and bars[-p - 1].close > 0:
+            results[p] = round((close / bars[-p - 1].close - 1) * 100, 1)
+    return results
+
+
+def detect_breakout(bars: list[DailyBar], config: QullamaggieConfig) -> Optional[QullamaggieResult]:
+    """Detect breakout/flag consolidation setup."""
+    if len(bars) < 60:
+        return None
+
+    recent = bars[-60:]
+    close = recent[-1].close
+
+    # Prior move: max gain in last 3 months
+    min_price_3m = min(b.close for b in bars[-63:]) if len(bars) >= 63 else min(b.close for b in bars)
+    prior_move_pct = (close - min_price_3m) / min_price_3m * 100 if min_price_3m > 0 else 0
+
+    if prior_move_pct < config.breakout_prior_move_min_pct:
+        return None  # Not enough prior move
+
+    # Consolidation phase: scan for actual consolidation length
+    # Find the number of days since the highest high in the last 60 days
+    highs_60 = [b.high for b in recent]
+    peak_idx = highs_60.index(max(highs_60))
+    cons_days = len(recent) - peak_idx  # days since peak = consolidation length
+    # Don't floor cons_days — extension gate handles cons_days < 10
+    cons_days = min(cons_days, config.breakout_consolidation_max_days)
+    recent_cons = recent[-cons_days:] if cons_days >= config.breakout_consolidation_min_days else recent[-config.breakout_consolidation_min_days:]
+
+    # ADR floor — QULL needs minimum ADR for viable R-multiples
+    daily_ranges_all = [(b.high - b.low) / b.close * 100 for b in recent[-20:] if b.close > 0]
+    adr_pct_calc = round(sum(daily_ranges_all) / len(daily_ranges_all), 2) if daily_ranges_all else 0
+    if adr_pct_calc < config.min_adr_pct:
+        return None
+
+    # QULL extension gate — consolidation-based, NOT SMA-based
+    # Use TRUE consolidation high (from actual cons_days window, not analysis window)
+    true_cons_high = max(b.high for b in recent[-cons_days:]) if cons_days > 0 else close
+    if close > true_cons_high * (1 + config.extension_cons_high_pct / 100):
+        return None  # above consolidation high by >3%
+    if cons_days < config.extension_min_cons_days:
+        return None  # no 10-day rest period = not a flag, just running
+
+    # Higher lows check
+    lows = [b.low for b in recent_cons]
+    higher_lows = sum(1 for i in range(1, len(lows)) if lows[i] > lows[i-1]) / max(len(lows) - 1, 1)
+
+    # Range tightness: last 5d range / last 20d range
+    if len(recent) >= 20:
+        range_5 = max(b.high for b in recent[-5:]) - min(b.low for b in recent[-5:])
+        range_20 = max(b.high for b in recent[-20:]) - min(b.low for b in recent[-20:])
+        range_tightness = round(range_5 / range_20, 3) if range_20 > 0 else 99
+    else:
+        range_tightness = None
+
+    # Volume dry-up: recent 5d avg vol vs 50d avg vol
+    vol_5d = sum(b.volume for b in recent_cons[-5:]) / min(5, len(recent_cons))
+    vol_50d = sum(b.volume for b in recent[-50:]) / min(50, len(recent[-50:])) if len(recent) >= 20 else vol_5d
+    vol_ratio = round(vol_5d / vol_50d, 2) if vol_50d > 0 else 1.0
+    vol_dryup = vol_ratio < 0.8
+
+    # EMA stacking: price > SMA10 > SMA20 > SMA50
+    sma_10 = sum(b.close for b in recent[-10:]) / 10 if len(recent) >= 10 else None
+    sma_20 = sum(b.close for b in recent[-20:]) / 20 if len(recent) >= 20 else None
+    sma_50 = sum(b.close for b in recent[-50:]) / 50 if len(recent) >= 50 else None
+
+    ema_stack = False
+    if sma_10 and sma_20 and sma_50:
+        ema_stack = close > sma_10 > sma_20 > sma_50
+
+    # Distance from consolidation high (trigger)
+    # true_cons_high already computed above for extension gate
+    distance_to_trigger = round((true_cons_high - close) / close * 100, 1)
+
+    # ADR / stop — reuse adr_pct_calc from ADR floor check
+    adr_pct = adr_pct_calc
+
+    recent_low = min(b.low for b in recent_cons)
+    stop_distance = round((close - recent_low) / close * 100, 1) if close > 0 else 0
+    suggested_stop = round(recent_low, 2)
+
+    # Score
+    score = 0
+    if prior_move_pct >= 100:
+        score += 25  # HTF move
+    elif prior_move_pct >= 30:
+        score += 15  # FLAG move
+    if higher_lows > 0.6:
+        score += 20
+    if range_tightness and range_tightness < 0.35:
+        score += 20
+    elif range_tightness and range_tightness < 0.55:
+        score += 10
+    if vol_dryup:
+        score += 15
+    if ema_stack:
+        score += 10
+    if stop_distance <= 8:
+        score += 10
+
+    # Performance
+    perfs = compute_performance(bars, [22, 63, 126, 252])
+
+    risk_flag = None
+    if stop_distance > 15:
+        risk_flag = "wide_stop"
+    elif stop_distance > 10:
+        risk_flag = "moderate_stop"
+
+    # Move tier
+    if prior_move_pct >= 100:
+        move_tier = "HTF"
+    elif prior_move_pct >= 30:
+        move_tier = "FLAG"
+    else:
+        move_tier = "BASE"
+
+    # Entry / Stop / Target — Breakout entry at consolidation high
+    entry_price = round(true_cons_high, 2)
+    target_price = round(entry_price + 2 * (entry_price - suggested_stop), 2)
+
+    # COILS vs MOMENTUM — price at/above cons high = MOMENTUM (triggered/near trigger),
+    # below = COILS (still forming, watching for breakout)
+    if close >= true_cons_high * 0.99:
+        setup_category = "MOMENTUM"
+    else:
+        setup_category = "COILS"
+
+    return QullamaggieResult(
+        symbol="",  # assigned by caller
+        setup_type="breakout",
+        setup_category=setup_category,
+        setup_score=min(score, 100),
+        price=round(close, 2),
+        entry_price=entry_price,
+        perf_1m=perfs.get(22),
+        perf_3m=perfs.get(63),
+        perf_6m=perfs.get(126),
+        leader_percentile=None,  # ranked later across universe
+        move_pct=round(prior_move_pct, 1),
+        consolidation_days=len(recent_cons),
+        range_tightness=range_tightness,
+        ma_10=round(sma_10, 2) if sma_10 else None,
+        ma_20=round(sma_20, 2) if sma_20 else None,
+        ma_50=round(sma_50, 2) if sma_50 else None,
+        distance_to_ma10_pct=round((close - sma_10) / sma_10 * 100, 1) if sma_10 else None,
+        distance_to_ma20_pct=round((close - sma_20) / sma_20 * 100, 1) if sma_20 else None,
+        atr_pct=adr_pct * 1.1,  # approximate
+        adr_pct=adr_pct,
+        suggested_stop=suggested_stop,
+        target_price=target_price,
+        stop_distance_pct=stop_distance,
+        risk_flag=risk_flag,
+        notes=f"{move_tier} move {prior_move_pct:.0f}%, higher_lows={higher_lows:.1%}, vol_dryup={vol_dryup}, ema_stack={ema_stack}",
+    )
+
+
+def detect_ep(bars: list[DailyBar], config: QullamaggieConfig) -> Optional[QullamaggieResult]:
+    """Detect Episodic Pivot setup (gap up 10%+ with volume)."""
+    if len(bars) < 63:
+        return None
+
+    latest = bars[-1]
+    prev = bars[-2]
+
+    # Gap up check
+    gap_pct = (latest.open - prev.close) / prev.close * 100 if prev.close > 0 else 0
+    if gap_pct < config.ep_gap_min_pct:
+        return None
+
+    # Volume ratio
+    vol_ratio = latest.volume / (sum(b.volume for b in bars[-21:-1]) / 20) if len(bars) >= 21 else 1.0
+
+    # Prior consolidation (sideways 3-6 months)
+    cons_bars = bars[-126:-1] if len(bars) >= 126 else bars[:-1]
+    cons_range = max(b.high for b in cons_bars) - min(b.low for b in cons_bars)
+    cons_mid = (max(b.high for b in cons_bars) + min(b.low for b in cons_bars)) / 2
+    range_pct = (cons_range / cons_mid * 100) if cons_mid > 0 else 999
+
+    # Was it sideways? (range < 30% of price)
+    sideways = range_pct < 30
+
+    close = latest.close
+    daily_ranges = [(b.high - b.low) / b.close * 100 for b in bars[-20:] if b.close > 0]
+    adr_pct = round(sum(daily_ranges) / len(daily_ranges), 2) if daily_ranges else 0
+
+    # ADR floor
+    if adr_pct < config.min_adr_pct:
+        return None
+
+    suggested_stop = round(prev.low, 2)
+    stop_distance = round((close - prev.low) / close * 100, 1)
+
+    # Entry / Stop / Target — EP buy on gap day, stop below prev low
+    entry_price = round(close, 2)
+    target_price = round(entry_price + 2 * (entry_price - suggested_stop), 2)
+
+    perfs = compute_performance(bars, [22, 63, 126])
+
+    score = 0
+    if gap_pct >= 20:
+        score += 25
+    elif gap_pct >= 10:
+        score += 15
+    if vol_ratio >= 3:
+        score += 20
+    elif vol_ratio >= 1.5:
+        score += 10
+    if sideways:
+        score += 15
+    score += min(int(stop_distance * 2), 20)  # tighter stop = better
+
+    risk_flag = None
+    if stop_distance > 15:
+        risk_flag = "wide_risk"
+
+    return QullamaggieResult(
+        symbol="",
+        setup_type="ep",
+        setup_category="MOMENTUM",
+        setup_score=min(score, 100),
+        price=round(close, 2),
+        entry_price=entry_price,
+        gap_pct=round(gap_pct, 1),
+        volume_ratio=round(vol_ratio, 2),
+        perf_1m=perfs.get(22),
+        perf_3m=perfs.get(63),
+        perf_6m=perfs.get(126),
+        consolidation_days=len(cons_bars),
+        atr_pct=round(adr_pct * 1.1, 2),
+        adr_pct=adr_pct,
+        suggested_stop=suggested_stop,
+        target_price=target_price,
+        stop_distance_pct=stop_distance,
+        risk_flag=risk_flag,
+        catalyst_type="MANUAL_CHECK_REQUIRED",
+        notes=f"gap +{gap_pct:.1f}%, vol {vol_ratio:.1f}x, sideway={sideways}, range={range_pct:.1f}%",
+    )
+
+
+def detect_parabolic_long(bars: list[DailyBar], config: QullamaggieConfig) -> Optional[QullamaggieResult]:
+    """Detect parabolic move candidates (long bounce after collapse)."""
+    if len(bars) < 63:
+        return None
+
+    # Find the high and the drawdown
+    high_3m = max(b.high for b in bars[-63:])
+    close = bars[-1].close
+    drawdown_pct = (high_3m - close) / high_3m * 100 if high_3m > 0 else 0
+
+    # Need 50%+ collapse from high to consider bounce
+    if drawdown_pct < 50:
+        return None
+
+    # Check for green candle (bounce starting)
+    latest = bars[-1]
+    if latest.close <= latest.open:
+        return None  # Not a green day
+
+    # Consecutive up days
+    green_days = 0
+    for i in range(len(bars) - 1, max(len(bars) - 6, -1), -1):
+        if bars[i].close > bars[i].open:
+            green_days += 1
+        else:
+            break
+
+    # Volume on bounce day
+    avg_vol = sum(b.volume for b in bars[-21:-1]) / 20 if len(bars) >= 21 else latest.volume
+    vol_ratio = latest.volume / avg_vol if avg_vol > 0 else 1.0
+
+    # Move from low
+    low_recent = min(b.low for b in bars[-20:])
+    bounce_pct = (close - low_recent) / low_recent * 100 if low_recent > 0 else 0
+
+    daily_ranges = [(b.high - b.low) / b.close * 100 for b in bars[-20:] if b.close > 0]
+    adr_pct = round(sum(daily_ranges) / len(daily_ranges), 2) if daily_ranges else 0
+
+    # ADR floor
+    if adr_pct < config.min_adr_pct:
+        return None
+
+    # Entry / Stop / Target — Bounce entry, stop below recent low
+    entry_price = round(close, 2)
+    stop_price = round(low_recent, 2)
+    target_price = round(entry_price + 2 * (entry_price - stop_price), 2)
+
+    score = 0
+    if drawdown_pct >= 70:
+        score += 25  # deeper collapse = more potential
+    elif drawdown_pct >= 50:
+        score += 15
+    if green_days >= 3:
+        score += 20
+    elif green_days >= 2:
+        score += 10
+    if vol_ratio >= 2:
+        score += 15
+    elif vol_ratio >= 1.5:
+        score += 8
+    if bounce_pct >= 20:
+        score += 10
+
+    return QullamaggieResult(
+        symbol="",
+        setup_type="parabolic_long",
+        setup_category="MOMENTUM",
+        setup_score=min(score, 100),
+        price=round(close, 2),
+        entry_price=entry_price,
+        perf_1m=None,
+        green_day_count=green_days,
+        volume_ratio=round(vol_ratio, 2),
+        atr_pct=round(adr_pct * 1.1, 2),
+        adr_pct=adr_pct,
+        suggested_stop=round(low_recent, 2),
+        target_price=target_price,
+        stop_distance_pct=round((close - low_recent) / close * 100, 1),
+        risk_flag="parabolic_long" if drawdown_pct >= 70 else "moderate_bounce",
+        notes=f"drawdown {drawdown_pct:.0f}%, bounce {bounce_pct:.0f}%, {green_days} green, vol {vol_ratio:.1f}x",
+    )
+
+
+def run_qullamaggie(symbol: str, bars: DailyBars, config: QullamaggieConfig) -> list[QullamaggieResult]:
+    """Run all three Qullamaggie setup detectors on a symbol."""
+    daily = bars.bars
+    results = []
+
+    brk = detect_breakout(daily, config)
+    if brk:
+        brk.symbol = symbol
+        results.append(brk)
+
+    ep = detect_ep(daily, config)
+    if ep:
+        ep.symbol = symbol
+        results.append(ep)
+
+    para = detect_parabolic_long(daily, config)
+    if para:
+        para.symbol = symbol
+        results.append(para)
+
+    return results
